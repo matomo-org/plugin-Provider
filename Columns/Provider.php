@@ -12,7 +12,6 @@ namespace Piwik\Plugins\Provider\Columns;
 
 use Matomo\Network\IP;
 use Piwik\Common;
-use Piwik\Plugins\CoreHome\Columns\VisitIp;
 use Piwik\Plugins\Provider\Configuration;
 use Piwik\Plugins\Provider\Provider as ProviderPlugin;
 use Piwik\Plugins\UserCountry\LocationProvider;
@@ -49,8 +48,8 @@ class Provider extends \Piwik\Plugins\UserCountry\Columns\Base
 
     /**
      * The provider is detected when the visit starts. Where a request then brings consent into a
-     * visit measured without it, and the visit's IP is taken again from that request, the provider
-     * follows the new IP, as the rest of the location does.
+     * visit measured without it, and the location is detected again from the IP taken from that
+     * request, the provider follows the new IP, as the rest of the location does.
      *
      * @param Request     $request
      * @param Visitor     $visitor
@@ -59,11 +58,8 @@ class Provider extends \Piwik\Plugins\UserCountry\Columns\Base
      */
     public function onExistingVisit(Request $request, Visitor $visitor, $action)
     {
-        // a Matomo that does not take the IP again on consent keeps the provider as it was
-        if (
-            !method_exists(VisitIp::class, 'isTakenAgainBy')
-            || !VisitIp::isTakenAgainBy($request, $visitor, $action)
-        ) {
+        // a Matomo that does not locate a visit again on consent keeps the provider as it was
+        if (!method_exists($this, 'isLocatedAgainBy') || !$this->isLocatedAgainBy($request)) {
             return false;
         }
 

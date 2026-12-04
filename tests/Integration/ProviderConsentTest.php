@@ -12,9 +12,9 @@ namespace Piwik\Plugins\Provider\tests\Integration;
 use Piwik\Common;
 use Piwik\Date;
 use Piwik\Db;
-use Piwik\Plugins\CoreHome\Columns\VisitIp;
 use Piwik\Plugins\PrivacyManager\Config as PrivacyManagerConfig;
 use Piwik\Plugins\PrivacyManager\Settings\ConsentAwareAnalytics;
+use Piwik\Plugins\UserCountry\Columns\Base as LocationBase;
 use Piwik\Plugins\UserCountry\LocationProvider;
 use Piwik\Policy\CnilPolicy;
 use Piwik\Policy\PolicyManager;
@@ -50,8 +50,8 @@ class ProviderConsentTest extends IntegrationTestCase
     {
         parent::setUp();
 
-        if (!method_exists(VisitIp::class, 'isTakenAgainBy')) {
-            $this->markTestSkipped('This Matomo does not take the IP of a visit again on consent');
+        if (!method_exists(LocationBase::class, 'isLocatedAgainBy')) {
+            $this->markTestSkipped('This Matomo does not locate a visit again on consent');
         }
 
         $this->previousProviders = LocationProvider::$providers;
