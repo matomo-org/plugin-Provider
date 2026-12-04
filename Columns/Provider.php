@@ -43,6 +43,37 @@ class Provider extends \Piwik\Plugins\UserCountry\Columns\Base
             return false;
         }
 
+        return $this->detectProvider($request, $visitor);
+    }
+
+    /**
+     * The provider is detected when the visit starts. Where a request then brings consent into a
+     * visit measured without it, and the location is detected again from the IP taken from that
+     * request, the provider follows the new IP, as the rest of the location does.
+     *
+     * @param Request     $request
+     * @param Visitor     $visitor
+     * @param Action|null $action
+     * @return mixed
+     */
+    public function onExistingVisit(Request $request, Visitor $visitor, $action)
+    {
+        // a Matomo that does not locate a visit again on consent keeps the provider as it was
+        if (!method_exists($this, 'isLocatedAgainBy') || !$this->isLocatedAgainBy($request)) {
+            return false;
+        }
+
+        // nothing detected for the new IP clears the provider detected for the one it replaces
+        $value = $this->detectProvider($request, $visitor);
+
+        return false === $value ? null : $value;
+    }
+
+    /**
+     * @return string|false
+     */
+    private function detectProvider(Request $request, Visitor $visitor)
+    {
         $userInfo = $this->getUserInfo($request, $visitor);
 
         $isp = $this->getLocationDetail($userInfo, LocationProvider::ISP_KEY);
