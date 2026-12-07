@@ -1,6 +1,9 @@
 {
     "Provider": {
         "ColumnProvider": "Teenusepakkuja",
+        "PluginDescription": "Näitab külastajate interneti teenusepakkujaid.",
+        "ProviderReportDocumentation": "See aruanne näitab, milliseid interneti teenusepakkujaid sinu külastajad veebilehele pääsemiseks kasutasid. Lisateabe saamiseks saad klõpsata teenusepakkuja nimel. %s Kui Matomo ei suuda külastaja teenusepakkujat määrata, kuvatakse see IP-na.",
+        "ProviderReportFooter": "Tundmatu teenusepakkuja tähendab, et IP-aadressi kohta tehtud päring ebaõnnestus.",
         "WidgetProviders": "Teenusepakkujad"
     }
 }
