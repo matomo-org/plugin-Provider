@@ -1,6 +1,9 @@
 {
     "Provider": {
         "ColumnProvider": "Internetszolgáltató",
+        "PluginDescription": "Jelentést készít a látogatók internetszolgáltatóiról.",
+        "ProviderReportDocumentation": "Ez a jelentés megmutatja, mely internetszolgáltatókon keresztül érték el a látogatók a webhelyet. A szolgáltató nevére kattintva további részleteket tekinthet meg. %s Ha a Matomo nem tudja meghatározni a látogató szolgáltatóját, az IP-ként jelenik meg.",
+        "ProviderReportFooter": "Az ismeretlen szolgáltató azt jelenti, hogy az IP-cím feloldása nem sikerült.",
         "WidgetProviders": "Internetszolgáltatók"
     }
 }
