@@ -3,7 +3,7 @@
 ### 6.0.4
 * Where consent lets a visit's IP address be taken again, the provider is detected again from it, as the visit's location is
 
-### 6.0.3
+### 6.0.3 - 2026-12-07
 * Updated translations
 
 ### 6.0.2 - 2026-11-23
