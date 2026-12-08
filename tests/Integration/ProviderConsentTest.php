@@ -34,6 +34,9 @@ class ProviderConsentTest extends IntegrationTestCase
 {
     private const IP = '192.168.10.20';
 
+    // an IP for which the location provider finds no ISP
+    public const IP_WITHOUT_ISP = '192.168.10.30';
+
     /** @var int */
     private $idSite;
 
@@ -50,11 +53,11 @@ class ProviderConsentTest extends IntegrationTestCase
     {
         parent::setUp();
 
+        $this->previousProviders = LocationProvider::$providers;
+
         if (!method_exists(LocationBase::class, 'isLocatedAgainBy')) {
             $this->markTestSkipped('This Matomo does not locate a visit again on consent');
         }
-
-        $this->previousProviders = LocationProvider::$providers;
 
         $provider = new class extends MockLocationProvider {
             public function __construct()
@@ -63,10 +66,12 @@ class ProviderConsentTest extends IntegrationTestCase
 
             public function getLocation($info)
             {
-                return [
-                    LocationProvider::COUNTRY_CODE_KEY => 'fr',
-                    LocationProvider::ISP_KEY => 'isp-of-' . $info['ip'],
-                ];
+                $location = [LocationProvider::COUNTRY_CODE_KEY => 'fr'];
+                if (ProviderConsentTest::IP_WITHOUT_ISP !== $info['ip']) {
+                    $location[LocationProvider::ISP_KEY] = 'isp-of-' . $info['ip'];
+                }
+
+                return $location;
             }
         };
         LocationProvider::$providers = [$provider];
@@ -87,11 +92,13 @@ class ProviderConsentTest extends IntegrationTestCase
 
     public function tearDown(): void
     {
-        if (null !== $this->previousProviders) {
+        LocationProvider::$providers = $this->previousProviders;
+
+        // setUp() skips the test before creating the site on a Matomo without the feature
+        if (null !== $this->idSite) {
             PolicyManager::setPolicyActiveStatus(CnilPolicy::class, false, $this->idSite);
             $globalConfig = new PrivacyManagerConfig();
             $globalConfig->useAnonymizedIpForVisitEnrichment = false;
-            LocationProvider::$providers = $this->previousProviders;
         }
         TrackerCache::deleteTrackerCache();
 
@@ -125,12 +132,25 @@ class ProviderConsentTest extends IntegrationTestCase
         $this->assertSame($expected, $this->fetchProvider());
     }
 
-    private function trackPageView(?string $consent): void
+    public function testNothingFoundForTheIpConsentBringsInClearsTheProvider(): void
+    {
+        ConsentAwareAnalytics::setEnabled(true, $this->idSite);
+        TrackerCache::deleteTrackerCache();
+
+        $this->trackPageView(null, self::IP_WITHOUT_ISP);
+        $this->assertSame('isp-of-192.168.0.0', $this->fetchProvider(), 'precondition');
+
+        $this->trackPageView('1', self::IP_WITHOUT_ISP);
+
+        $this->assertSame('', $this->fetchProvider());
+    }
+
+    private function trackPageView(?string $consent, string $ip = self::IP): void
     {
         $this->testDate = $this->testDate->addPeriod(1, 'minute');
         $this->tracker->setForceVisitDateTime($this->testDate->getDatetime());
         $this->tracker->clearCustomTrackingParameters();
-        $this->tracker->setIp(self::IP);
+        $this->tracker->setIp($ip);
 
         if (null !== $consent) {
             $this->tracker->setCustomTrackingParameter('consent', $consent);
