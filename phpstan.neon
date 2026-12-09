@@ -7,6 +7,13 @@ parameters:
     excludePaths:
         - tests/*
         - github-action-tests/ (?)
+    ignoreErrors:
+        # the guard is needed on a Matomo that cannot locate a visit again on consent, and always
+        # true on one that can, so each leg of the CI analysis reports it at most once
+        - identifier: function.alreadyNarrowedType
+          path: Columns/Provider.php
+          count: 1
+          reportUnmatched: false
     bootstrapFiles:
         - ../../bootstrap-phpstan.php
     universalObjectCratesClasses:
