@@ -1,6 +1,9 @@
 {
     "Provider": {
         "ColumnProvider": "IP tiekėjas",
+        "PluginDescription": "Pateikia lankytojų interneto paslaugų teikėjus.",
+        "ProviderReportDocumentation": "Šioje ataskaitoje rodomi interneto paslaugų teikėjai, kuriais lankytojai naudojosi svetainei pasiekti. Spustelėkite teikėjo pavadinimą, kad pamatytumėte daugiau informacijos. %s Jei Matomo negali nustatyti lankytojo paslaugų teikėjo, jis pateikiamas kaip IP adresas.",
+        "ProviderReportFooter": "Nežinomas teikėjas reiškia, kad nepavyko rasti informacijos apie IP adresą.",
         "WidgetProviders": "IP tiekėjai"
     }
 }
