@@ -1,1 +1,9 @@
-{}
+{
+    "Provider": {
+        "ColumnProvider": "Fornitur",
+        "PluginDescription": "Jirrapporta l-Fornitur tas-Servizz tal-Internet tal-viżitaturi.",
+        "ProviderReportDocumentation": "Dan ir-rapport juri liema Fornituri tas-Servizz tal-Internet użaw il-viżitaturi tiegħek biex jaċċessaw is-sit web. Tista' tikklikkja fuq l-isem ta' fornitur għal aktar dettalji. %s Jekk Matomo ma jistax jiddetermina l-fornitur ta' viżitatur, dan jitniżżel bħala IP.",
+        "ProviderReportFooter": "Fornitur mhux magħruf ifisser li l-indirizz IP ma setax jiġi riżolt.",
+        "WidgetProviders": "Fornituri"
+    }
+}
