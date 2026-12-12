@@ -1,5 +1,8 @@
 ## Changelog
 
+### 6.0.5
+* Updated translations
+
 ### 6.0.4 - 2026-12-09
 * Where consent lets a visit's IP address be taken again, the provider is detected again from it, as the visit's location is
 * Updated translations
