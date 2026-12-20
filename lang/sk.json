@@ -1,6 +1,9 @@
 {
     "Provider": {
         "ColumnProvider": "Poskytovateľ",
+        "PluginDescription": "Zobrazuje poskytovateľa internetových služieb návštevníkov.",
+        "ProviderReportDocumentation": "Tento report zobrazuje poskytovateľov internetových služieb, cez ktorých návštevníci pristupovali na web. Kliknutím na názov poskytovateľa zobrazíte podrobnosti. %s Ak Matomo nedokáže určiť poskytovateľa návštevníka, uvedie sa IP adresa.",
+        "ProviderReportFooter": "Neznámy poskytovateľ znamená, že sa nepodarilo vykonať vyhľadanie podľa IP adresy.",
         "WidgetProviders": "Poskytovatelia"
     }
 }
