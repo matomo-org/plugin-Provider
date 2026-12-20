@@ -1,6 +1,9 @@
 {
     "Provider": {
         "ColumnProvider": "Veitandi",
+        "PluginDescription": "Skýrslur um netþjónustuaðila gestanna.",
+        "ProviderReportDocumentation": "Þessi skýrsla sýnir hvaða netþjónustuaðila gestir þínir notuðu til að komast á vefinn. Þú getur smellt á heiti þjónustuaðila til að fá frekari upplýsingar. %s Ef Matomo getur ekki greint þjónustuaðila gests er hann skráður sem IP.",
+        "ProviderReportFooter": "Óþekktur þjónustuaðili þýðir að ekki var hægt að fletta IP-tölunni upp.",
         "WidgetProviders": "Veitendur"
     }
 }
